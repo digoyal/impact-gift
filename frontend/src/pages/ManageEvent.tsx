@@ -28,6 +28,7 @@ import {
   parseEventImageCaption,
   type EventImageValue,
 } from '../utils/eventImageCaption';
+import { fetchCharityCatalog } from '../utils/fetchCharityCatalog';
 
 function SettingsGearIcon({ className }: { className?: string }) {
   return (
@@ -207,6 +208,13 @@ const ManageEvent = () => {
     void enableImpactGift();
   }, [activeTab, event?.id, slug, event?.impact_gift_enabled]);
 
+  useEffect(() => {
+    if (activeTab !== 'charities') return;
+    void fetchCharityCatalog()
+      .then(setCharities)
+      .catch((err) => console.error('Error fetching charities:', err));
+  }, [activeTab]);
+
   // Fetch filter counts when communication tab is active
   useEffect(() => {
     const fetchFilterCounts = async () => {
@@ -239,14 +247,14 @@ const ManageEvent = () => {
         api.get(`/events/${slug}`, {
           timeout: retryCount === 0 ? 15000 : 20000,
         }),
-        api.get<{ charities: Charity[] }>('/charities').catch((err) => {
+        fetchCharityCatalog().catch((err) => {
           console.error('Error fetching charities:', err);
-          return { data: { charities: [] } };
-        })
+          return [] as Charity[];
+        }),
       ]);
 
       setEvent(eventRes.data);
-      setCharities(charitiesResult.data.charities);
+      setCharities(charitiesResult);
 
       // Now fetch all event-specific data in parallel using event ID
       const [guestsRes, donationsRes, rsvpSummaryRes, attireResult, pendingCommitmentsRes] = await Promise.all([

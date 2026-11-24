@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Charity } from '../../types';
 import RequestCharityModal from '../RequestCharityModal';
-import api from '../../utils/api';
+import { fetchCharityCatalog } from '../../utils/fetchCharityCatalog';
 
 interface CharitiesTabProps {
   charities: Charity[];
@@ -96,9 +96,7 @@ const CharitiesTab = ({
           onSuccess={() => {
             setShowRequestModal(false);
             // Refresh charities list
-            api.get<{ charities: Charity[] }>('/charities').then(response => {
-              onCharitiesRefresh(response.data.charities);
-            });
+            void fetchCharityCatalog().then(onCharitiesRefresh);
           }}
         />
       )}

@@ -15,8 +15,8 @@ router.get('/', async (req: Request, res: Response) => {
       [limit, offset]
     );
 
-    // Cache charities list for 5 minutes (charity data changes infrequently)
-    res.setHeader('Cache-Control', 'public, max-age=300');
+    // Catalog changes via admin/requests — do not browser-cache (stale picker after deletes).
+    res.setHeader('Cache-Control', 'private, no-cache, must-revalidate');
 
     res.json({
       charities: result.rows,
@@ -75,8 +75,7 @@ router.get('/:id', async (req: Request, res: Response) => {
       return res.status(404).json({ error: 'Charity not found' });
     }
 
-    // Cache individual charity for 10 minutes
-    res.setHeader('Cache-Control', 'public, max-age=600');
+    res.setHeader('Cache-Control', 'private, no-cache, must-revalidate');
 
     res.json(result.rows[0]);
   } catch (error) {
