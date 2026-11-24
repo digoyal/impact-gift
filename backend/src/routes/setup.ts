@@ -85,27 +85,11 @@ router.get('/init-database', async (req: Request, res: Response) => {
     await query('CREATE INDEX IF NOT EXISTS idx_donations_event_id ON donations(event_id)');
     await query('CREATE INDEX IF NOT EXISTS idx_donations_status ON donations(status)');
 
-    // Insert sample charities (only if none exist)
-    const charitiesCheck = await query('SELECT COUNT(*) as count FROM charities');
-    if (charitiesCheck.rows[0].count === '0') {
-      await query(`
-        INSERT INTO charities (name, description, category, website_url, logo_url) VALUES
-        ('Red Cross', 'Humanitarian organization providing emergency assistance, disaster relief, and education', 'Humanitarian', 'https://www.redcross.org', 'https://via.placeholder.com/150?text=Red+Cross'),
-        ('Doctors Without Borders', 'International medical humanitarian organization', 'Healthcare', 'https://www.doctorswithoutborders.org', 'https://via.placeholder.com/150?text=MSF'),
-        ('World Wildlife Fund', 'Conservation organization working to preserve nature', 'Environment', 'https://www.worldwildlife.org', 'https://via.placeholder.com/150?text=WWF'),
-        ('UNICEF', 'United Nations agency providing humanitarian aid to children worldwide', 'Children', 'https://www.unicef.org', 'https://via.placeholder.com/150?text=UNICEF'),
-        ('Feeding America', 'Nationwide network of food banks fighting domestic hunger', 'Hunger Relief', 'https://www.feedingamerica.org', 'https://via.placeholder.com/150?text=Feeding+America'),
-        ('The Nature Conservancy', 'Environmental organization working to protect lands and waters', 'Environment', 'https://www.nature.org', 'https://via.placeholder.com/150?text=TNC'),
-        ('St. Jude Children''s Research Hospital', 'Pediatric treatment and research facility', 'Healthcare', 'https://www.stjude.org', 'https://via.placeholder.com/150?text=St+Jude'),
-        ('Habitat for Humanity', 'Nonprofit organization building affordable housing', 'Housing', 'https://www.habitat.org', 'https://via.placeholder.com/150?text=Habitat')
-      `);
-    }
-
     res.json({
       success: true,
       message: 'Database initialized successfully!',
       tables: ['users', 'charities', 'events', 'donations'],
-      charities: 8
+      charities: 0
     });
   } catch (error: unknown) {
     console.error('Database initialization error:', error);
