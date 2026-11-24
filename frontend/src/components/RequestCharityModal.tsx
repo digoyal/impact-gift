@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import api from '../utils/api';
 import toast from 'react-hot-toast';
 import { isAxiosError } from '../utils/errors';
@@ -22,6 +23,9 @@ const CHARITY_CATEGORIES = [
   'Arts & Culture',
   'Other'
 ];
+
+const overlayClass =
+  'fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-6';
 
 const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) => {
   const [formData, setFormData] = useState({
@@ -60,43 +64,54 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
   };
 
   if (submitted) {
-    return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-lg max-w-md w-full p-6">
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
-            <div className="text-4xl mb-2">✓</div>
-            <h3 className="text-lg font-semibold text-green-900 mb-2">Thank You!</h3>
-            <p className="text-sm text-green-800">
-              Your charity request has been submitted. We'll review it and add it to our platform if approved.
-            </p>
+    return createPortal(
+      <div className={overlayClass} role="dialog" aria-modal="true" aria-labelledby="charity-request-success-title">
+        <div className="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] flex flex-col">
+          <div className="p-6 overflow-y-auto">
+            <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+              <div className="text-4xl mb-2">✓</div>
+              <h3 id="charity-request-success-title" className="text-lg font-semibold text-green-900 mb-2">
+                Thank You!
+              </h3>
+              <p className="text-sm text-green-800">
+                Your charity request has been submitted. We'll review it and add it to our platform if approved.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </div>,
+      document.body
     );
   }
 
-  return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 overflow-y-auto">
-      <div className="bg-white rounded-lg max-w-2xl w-full my-8">
-        <div className="p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-bold text-gray-900">Request a Charity</h2>
+  return createPortal(
+    <div className={overlayClass} role="dialog" aria-modal="true" aria-labelledby="charity-request-title">
+      <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col min-h-0">
+        <div className="shrink-0 px-6 pt-6 pb-4 border-b border-gray-200">
+          <div className="flex items-start justify-between gap-4">
+            <h2 id="charity-request-title" className="text-2xl font-bold text-gray-900">
+              Request a Charity
+            </h2>
             <button
+              type="button"
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 text-2xl"
+              className="text-gray-400 hover:text-gray-600 text-2xl leading-none shrink-0"
               disabled={loading}
+              aria-label="Close"
             >
               ×
             </button>
           </div>
+        </div>
 
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
           <div className="bg-primary-50 border border-primary-200 rounded-lg p-4 mb-6">
             <p className="text-sm text-primary-900">
               Don't see your favorite charity? Submit a request and we'll review it for addition to our platform.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4 pb-2">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Charity Name *
@@ -141,7 +156,7 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
                 onChange={(e) => setFormData({ ...formData, donation_url: e.target.value })}
               />
               <p className="text-xs text-gray-500 mt-1">
-                Direct link where the "Donate Now" button should take users
+                Direct link where the &quot;Donate Now&quot; button should take users
               </p>
             </div>
 
@@ -224,7 +239,15 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
               />
             </div>
 
-            <div className="flex gap-3 pt-4">
+            <div className="flex flex-col-reverse sm:flex-row gap-3 pt-4">
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn btn-secondary sm:flex-none"
+                disabled={loading}
+              >
+                Cancel
+              </button>
               <button
                 type="submit"
                 disabled={loading}
@@ -232,19 +255,12 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
               >
                 {loading ? 'Submitting...' : 'Submit Request'}
               </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="btn btn-secondary"
-                disabled={loading}
-              >
-                Cancel
-              </button>
             </div>
           </form>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
