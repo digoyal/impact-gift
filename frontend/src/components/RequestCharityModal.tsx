@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import api from '../utils/api';
 import toast from 'react-hot-toast';
 import { isAxiosError } from '../utils/errors';
+import { useAuth } from '../contexts/AuthContext';
 
 interface RequestCharityModalProps {
   onClose: () => void;
@@ -28,6 +29,7 @@ const overlayClass =
   'fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-6';
 
 const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) => {
+  const { user } = useAuth();
   const [formData, setFormData] = useState({
     charity_name: '',
     website_url: '',
@@ -35,7 +37,6 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
     payment_info: '',
     category: '',
     description: '',
-    contact_email: '',
     reason: ''
   });
   const [loading, setLoading] = useState(false);
@@ -108,6 +109,9 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
           <div className="bg-primary-50 border border-primary-200 rounded-lg p-4 mb-6">
             <p className="text-sm text-primary-900">
               Don't see your favorite charity? Submit a request and we'll review it for addition to our platform.
+              {user?.email ? (
+                <> We&apos;ll notify you at <span className="font-medium">{user.email}</span> when it&apos;s reviewed.</>
+              ) : null}
             </p>
           </div>
 
@@ -206,23 +210,6 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
               />
               <p className="text-xs text-gray-500 mt-1">
                 A brief description of the charity's mission and work
-              </p>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Your Email *
-              </label>
-              <input
-                type="email"
-                required
-                className="input"
-                placeholder="your@email.com"
-                value={formData.contact_email}
-                onChange={(e) => setFormData({ ...formData, contact_email: e.target.value })}
-              />
-              <p className="text-xs text-gray-500 mt-1">
-                We'll notify you when your request is reviewed
               </p>
             </div>
 

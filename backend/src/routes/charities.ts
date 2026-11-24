@@ -84,8 +84,8 @@ router.get('/:id', async (req: Request, res: Response) => {
   }
 });
 
-// Submit a charity request
-router.post('/request', async (req: AuthRequest, res: Response) => {
+// Submit a charity request (contact email from authenticated user)
+router.post('/request', authenticate, async (req: AuthRequest, res: Response) => {
   try {
     const {
       charity_name,
@@ -94,19 +94,17 @@ router.post('/request', async (req: AuthRequest, res: Response) => {
       payment_info,
       description,
       category,
-      contact_email,
       reason
     } = req.body;
 
-    // Validate required fields
-    if (!charity_name || !website_url || !donation_url || !description || !contact_email) {
+    if (!charity_name || !website_url || !donation_url || !description) {
       return res.status(400).json({
-        error: 'Missing required fields: charity_name, website_url, donation_url, description, and contact_email are required'
+        error: 'Missing required fields: charity_name, website_url, donation_url, and description are required'
       });
     }
 
-    // Get user_id from auth (optional - can be null for anonymous requests)
-    const user_id = req.user?.id || null;
+    const user_id = req.user!.id;
+    const contact_email = req.user!.email;
 
     const result = await query(
       `INSERT INTO charity_requests (
