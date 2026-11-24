@@ -7,7 +7,6 @@ interface CharitiesTabProps {
   charities: Charity[];
   selectedCharityIds: number[];
   onToggleCharity: (charityId: number) => void;
-  onClearCharities: () => void;
   onSave: (e: React.FormEvent) => void;
   saveLoading: boolean;
   onCharitiesRefresh: (charities: Charity[]) => void;
@@ -17,7 +16,6 @@ const CharitiesTab = ({
   charities,
   selectedCharityIds,
   onToggleCharity,
-  onClearCharities,
   onSave,
   saveLoading,
   onCharitiesRefresh
@@ -76,20 +74,9 @@ const CharitiesTab = ({
           ))}
         </div>
 
-        <div className="flex items-center justify-between mt-4 gap-3">
-          <p className="text-sm text-gray-600">
-            {selectedCharityIds.length} {selectedCharityIds.length === 1 ? 'charity' : 'charities'} selected
-          </p>
-          {selectedCharityIds.length > 0 && (
-            <button
-              type="button"
-              onClick={onClearCharities}
-              className="text-sm font-medium text-gray-600 hover:text-red-600 shrink-0"
-            >
-              Clear
-            </button>
-          )}
-        </div>
+        <p className="text-sm text-gray-600 mt-4">
+          {selectedCharityIds.length} {selectedCharityIds.length === 1 ? 'charity' : 'charities'} selected
+        </p>
 
         <div className="flex gap-3 pt-6">
           <button
