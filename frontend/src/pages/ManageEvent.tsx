@@ -694,6 +694,10 @@ const ManageEvent = () => {
     );
   };
 
+  const clearCharitySelection = () => {
+    setSelectedCharityIds([]);
+  };
+
   const persistAttirePhotos = async () => {
     if (!event) return;
     const newAttirePhotos = attirePhotos.filter((photo) => !photo.id);
@@ -1012,6 +1016,7 @@ const ManageEvent = () => {
           charities={charities}
           selectedCharityIds={selectedCharityIds}
           onToggleCharity={toggleCharity}
+          onClearCharities={clearCharitySelection}
           onSave={handleSaveImpactGift}
           saveLoading={saveLoading}
           onCharitiesRefresh={setCharities}
