@@ -93,7 +93,6 @@ router.post('/request', authenticate, async (req: AuthRequest, res: Response) =>
       donation_url,
       payment_info,
       description,
-      category,
       reason
     } = req.body;
 
@@ -120,7 +119,7 @@ router.post('/request', authenticate, async (req: AuthRequest, res: Response) =>
         status
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending')
       RETURNING *`,
-      [user_id, charity_name, website_url, donation_url, payment_info, description, category, contact_email, reason]
+      [user_id, charity_name, website_url, donation_url, payment_info, description, null, contact_email, reason]
     );
 
     res.status(201).json({

@@ -10,21 +10,6 @@ interface RequestCharityModalProps {
   onSuccess?: () => void;
 }
 
-const CHARITY_CATEGORIES = [
-  'Disaster Relief',
-  'Healthcare',
-  'Water & Sanitation',
-  'Hunger Relief',
-  'Environment',
-  'Education',
-  'Poverty Alleviation',
-  'Animals',
-  'Housing',
-  'Human Rights',
-  'Arts & Culture',
-  'Other'
-];
-
 const overlayClass =
   'fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-6';
 
@@ -35,7 +20,6 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
     website_url: '',
     donation_url: '',
     payment_info: '',
-    category: '',
     description: '',
     reason: ''
   });
@@ -176,22 +160,6 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
               <p className="text-xs text-gray-500 mt-1">
                 For charities without online donations - your Venmo, CashApp, or other payment link
               </p>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Category (Optional)
-              </label>
-              <select
-                className="input"
-                value={formData.category}
-                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              >
-                <option value="">Select a category...</option>
-                {CHARITY_CATEGORIES.map(cat => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
             </div>
 
             <div>
