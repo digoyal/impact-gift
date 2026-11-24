@@ -106,14 +106,12 @@ const RequestCharityModal = ({ onClose, onSuccess }: RequestCharityModalProps) =
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
-          <div className="bg-primary-50 border border-primary-200 rounded-lg p-4 mb-6">
-            <p className="text-sm text-primary-900">
-              Don't see your favorite charity? Submit a request and we'll review it for addition to our platform.
-              {user?.email ? (
-                <> We&apos;ll notify you at <span className="font-medium">{user.email}</span> when it&apos;s reviewed.</>
-              ) : null}
+          {user?.email ? (
+            <p className="text-sm text-gray-600 mb-4">
+              We&apos;ll notify you at <span className="font-medium text-gray-900">{user.email}</span> when your
+              request is reviewed.
             </p>
-          </div>
+          ) : null}
 
           <form onSubmit={handleSubmit} className="space-y-4 pb-2">
             <div>
